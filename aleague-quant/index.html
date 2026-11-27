@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#f97316" />
+  <title>A-League Quant · Trading Dashboard</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-icon">⚽</span>
+        <div>
+          <h1>A-League Quant</h1>
+          <p class="tagline">A-League Men 2026-27 · trading &amp; analytics</p>
+        </div>
+      </div>
+      <div class="sync-box">
+        <span class="sync-dot" id="sync-dot"></span>
+        <span class="sync-text" id="sync-text">Loading…</span>
+        <button class="btn" id="btn-sync" title="Pull latest results, live scores and odds from ESPN">↻ Sync</button>
+      </div>
+    </div>
+    <nav class="tabs" id="tabs">
+      <button class="tab active" data-view="overview">Overview</button>
+      <button class="tab" data-view="pricing">Pricing</button>
+      <button class="tab" data-view="ladder">Ladder</button>
+      <button class="tab" data-view="teams">Teams</button>
+      <button class="tab" data-view="players">Players</button>
+      <button class="tab" data-view="outrights">Outrights</button>
+      <button class="tab" data-view="results">Results</button>
+      <button class="tab" data-view="model">Model</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="view active" id="view-overview"></section>
+    <section class="view" id="view-pricing"></section>
+    <section class="view" id="view-ladder"></section>
+    <section class="view" id="view-teams"></section>
+    <section class="view" id="view-players"></section>
+    <section class="view" id="view-outrights"></section>
+    <section class="view" id="view-results"></section>
+    <section class="view" id="view-model"></section>
+  </main>
+
+  <footer class="foot">
+    Data: ESPN (results, goals, odds), Wikipedia (2025-26 table, ladder cross-check). Model prices are estimates, not advice.
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="model.js"></script>
+  <script src="sync.js"></script>
+  <script src="app.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+  </script>
+</body>
+</html>

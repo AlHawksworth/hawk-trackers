@@ -1,9 +1,35 @@
 // TFL Oyster Dashboard — app.js
 'use strict';
 
-// ── Default journey data from Oyster CSV (Updated Nov 1, 2026) ──
+// ── Default journey data from Oyster CSV (Updated Nov 27, 2026) ──
 // Used when the user has not imported their own CSV.
 const DEFAULT_JOURNEYS = [
+  { date: '23-Nov-2026', start: '14:07', end: '15:04', action: 'Kings Cross (Met, Circle, H&C lines) to Epping', charge: 4.00, credit: 0, note: '' },
+  { date: '13-Nov-2026', start: '08:25', end: '09:31', action: 'Epping to Victoria [London Underground]', charge: 5.90, credit: 0, note: '' },
+  { date: '13-Nov-2026', start: '08:24', end: '',      action: 'Topped up, Epping', charge: 0, credit: 20.00, note: '' },
+  { date: '10-Nov-2026', start: '21:48', end: '22:44', action: 'Holborn to Epping', charge: 4.00, credit: 0, note: '' },
+  { date: '10-Nov-2026', start: '16:52', end: '17:15', action: 'Stratford to Holborn', charge: 3.10, credit: 0, note: '' },
+  { date: '10-Nov-2026', start: '06:02', end: '06:35', action: 'Epping to Stratford', charge: 2.50, credit: 0, note: '' },
+  { date: '09-Nov-2026', start: '16:10', end: '16:52', action: 'Stratford to Epping', charge: 3.40, credit: 0, note: '' },
+  { date: '09-Nov-2026', start: '06:20', end: '06:56', action: 'Epping to Stratford', charge: 2.50, credit: 0, note: '' },
+  { date: '07-Nov-2026', start: '20:15', end: '21:26', action: 'Notting Hill Gate to Epping', charge: 0.00, credit: 0, note: 'daily cap' },
+  { date: '07-Nov-2026', start: '17:16', end: '17:50', action: 'Wood Lane to Notting Hill Gate', charge: 1.25, credit: 0, note: 'daily cap' },
+  { date: '07-Nov-2026', start: '12:27', end: '',      action: 'Bus journey, route 95', charge: 1.85, credit: 0, note: '' },
+  { date: '07-Nov-2026', start: '11:55', end: '12:04', action: 'Hanger Lane to East Acton', charge: 2.30, credit: 0, note: '' },
+  { date: '07-Nov-2026', start: '11:41', end: '11:52', action: 'Northolt to Hanger Lane', charge: 2.40, credit: 0, note: '' },
+  { date: '07-Nov-2026', start: '11:33', end: '11:38', action: 'South Ruislip to Northolt', charge: 2.20, credit: 0, note: '' },
+  { date: '07-Nov-2026', start: '11:09', end: '11:18', action: 'West Ruislip to Ruislip Gardens', charge: 2.30, credit: 0, note: '' },
+  { date: '07-Nov-2026', start: '11:08', end: '',      action: 'Topped up, West Ruislip', charge: 0, credit: 20.00, note: '' },
+  { date: '07-Nov-2026', start: '09:30', end: '11:08', action: 'Epping to West Ruislip', charge: 4.00, credit: 0, note: '' },
+  { date: '05-Nov-2026', start: '20:30', end: '22:22', action: 'Norwood Junction to Epping', charge: 7.00, credit: 0, note: '' },
+  { date: '05-Nov-2026', start: '15:25', end: '16:22', action: 'Stratford to Norwood Junction', charge: 2.40, credit: 0, note: '' },
+  { date: '05-Nov-2026', start: '12:08', end: '',      action: 'Topped up, Stratford', charge: 0, credit: 20.00, note: '' },
+  { date: '05-Nov-2026', start: '06:25', end: '07:02', action: 'Epping to Stratford', charge: 2.50, credit: 0, note: '' },
+  { date: '03-Nov-2026', start: '12:40', end: '13:16', action: 'Stratford to Epping', charge: 2.50, credit: 0, note: '' },
+  { date: '03-Nov-2026', start: '05:41', end: '06:16', action: 'Epping to Stratford', charge: 2.50, credit: 0, note: '' },
+  { date: '03-Nov-2026', start: '05:41', end: '',      action: 'Automated Refund, Epping', charge: 0, credit: 0.60, note: '' },
+  { date: '02-Nov-2026', start: '16:09', end: '16:44', action: 'Stratford to Epping', charge: 3.40, credit: 0, note: '' },
+  { date: '02-Nov-2026', start: '06:28', end: '07:03', action: 'Epping to Stratford', charge: 2.50, credit: 0, note: '' },
   { date: '31-Oct-2026', start: '20:12', end: '21:39', action: 'Alexandra Palace [National Rail] to Epping', charge: 7.00, credit: 0, note: '' },
   { date: '31-Oct-2026', start: '20:12', end: '',      action: 'Topped up', charge: 0, credit: 20.00, note: '' },
   { date: '31-Oct-2026', start: '16:58', end: '',      action: 'Bus journey, route W3', charge: 1.75, credit: 0, note: '' },
@@ -170,13 +196,14 @@ const STATION_GEO = {
   'Embankment': [51.5074, -0.1223], 'Waterloo': [51.5031, -0.1132], 'Lambeth North': [51.4989, -0.1115],
   'Elephant & Castle': [51.4943, -0.1001],
   // SW / Victoria / Circle
-  'Victoria': [51.4965, -0.1447], 'Westminster': [51.5010, -0.1254], "St. James's Park": [51.4994, -0.1335],
+  'Victoria': [51.4965, -0.1447], 'Victoria [London Underground]': [51.4965, -0.1447], 'Westminster': [51.5010, -0.1254], "St. James's Park": [51.4994, -0.1335],
   'Sloane Square': [51.4924, -0.1565], 'South Kensington': [51.4941, -0.1738], 'Gloucester Road': [51.4945, -0.1829],
   "Earl's Court": [51.4915, -0.1948], 'High Street Kensington': [51.5010, -0.1925], 'Paddington': [51.5154, -0.1755],
   'Bayswater': [51.5121, -0.1879], 'Edgware Road': [51.5203, -0.1700], 'Warwick Avenue': [51.5235, -0.1835],
   'Ealing Broadway': [51.5152, -0.3017], 'Acton Town': [51.5028, -0.2801], 'Turnham Green': [51.4951, -0.2547],
   'Blackfriars': [51.5116, -0.1035], 'Temple': [51.5110, -0.1143], 'Mansion House': [51.5122, -0.0941],
   'Cannon Street': [51.5113, -0.0904], 'Monument': [51.5108, -0.0863], 'Tower Hill': [51.5098, -0.0766],
+  'Wood Lane': [51.5099, -0.2240],
   // Northern approaches
   'Camden Town': [51.5392, -0.1426], 'Angel': [51.5322, -0.1058], 'Oval': [51.4819, -0.1128],
   'Warren Street': [51.5247, -0.1384], 'Goodge Street': [51.5205, -0.1347],
@@ -187,6 +214,7 @@ const STATION_GEO = {
   'Alexandra Palace [National Rail]': [51.5978, -0.1197],
   'Northumberland Park [National Rail]': [51.6035, -0.0547],
   'White Hart Lane': [51.6026, -0.0693],
+  'Norwood Junction': [51.3971, -0.0749],
   // Bakerloo north
   'Harrow & Wealdstone': [51.5924, -0.3346], "Queen's Park": [51.5341, -0.2047], 'Kilburn Park': [51.5351, -0.1939],
   'Maida Vale': [51.5299, -0.1855],
