@@ -222,6 +222,7 @@ const STATION_GEO = {
   'Knightsbridge': [51.5018, -0.1607],
   'Fulham Broadway': [51.4804, -0.1950],
   'Liverpool Street [London Underground/Elizabeth line]': [51.5178, -0.0823],
+  'Euston [London Underground]': [51.5282, -0.1337],
 };
 
 // ── Line definitions (colour + stations for map & by-line view) ──
